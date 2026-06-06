@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suara Anda — Bu Dewan Rina, Dapil 3</title>
+<meta name="theme-color" content="#0a1628">
+<style>
+:root {
+  --navy:#0a1628; --navy-light:#132038;
+  --gold:#c8960c; --gold-light:#e8b41c; --gold-bg:#fef9e7;
+  --slate-900:#0f172a; --slate-800:#1e293b; --slate-700:#334155; --slate-600:#475569;
+  --slate-500:#64748b; --slate-400:#94a3b8; --slate-300:#cbd5e1; --slate-200:#e2e8f0;
+  --slate-100:#f1f5f9; --slate-50:#f8fafc;
+  --white:#ffffff;
+  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
+  --blue:#2563eb; --blue-bg:#eff6ff;
+  --amber:#d97706; --amber-bg:#fffbeb;
+  --red:#dc2626; --red-bg:#fef2f2;
+  --radius:10px; --radius-sm:8px; --radius-lg:14px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.05);
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font);background:#f1f5f9;color:var(--slate-800);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+
+/* ---- TOP NAV ---- */
+.topnav{
+  background:var(--navy);color:var(--white);padding:0 28px;
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.topnav-brand{font-size:17px;font-weight:700;}
+.topnav-brand span{color:var(--gold-light);}
+.topnav-dewan{display:flex;align-items:center;gap:10px;}
+.topnav-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:var(--navy);
+}
+.topnav-dewan-info{line-height:1.2;}
+.topnav-dewan-name{font-size:13px;font-weight:600;}
+.topnav-dewan-role{font-size:10px;color:var(--slate-400);}
+.topnav-links{display:flex;gap:4px;}
+.topnav-link{
+  padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;
+  color:var(--slate-400);background:none;border:none;font-family:var(--font);
+  transition:all 0.15s;text-decoration:none;white-space:nowrap;
+}
+.topnav-link:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+.topnav-link.active{background:rgba(200,150,12,0.12);color:var(--gold-light);}
+
+/* ---- HERO BANNER ---- */
+.hero{
+  background:linear-gradient(160deg,var(--navy) 0%,#0f1d3a 100%);
+  padding:48px 28px 40px;display:flex;align-items:center;gap:32px;
+  flex-wrap:wrap;
+}
+.hero-avatar{
+  width:72px;height:72px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:28px;color:var(--navy);
+  box-shadow:0 0 0 4px rgba(200,150,12,0.25);
+}
+.hero-content{flex:1;min-width:200px;}
+.hero-content h1{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--white);}
+.hero-content h1 span{color:var(--gold-light);}
+.hero-content p{font-size:14px;color:var(--slate-400);margin-top:6px;line-height:1.5;}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat-val{font-size:24px;font-weight:800;color:var(--gold-light);}
+.hero-stat-lbl{font-size:11px;color:var(--slate-500);margin-top:2px;}
+
+/* ---- CONTENT ---- */
+.content{max-width:1040px;margin:0 auto;padding:28px;}
+.section-title{font-size:18px;font-weight:800;color:var(--slate-900);margin-bottom:4px;}
+.section-sub{font-size:13px;color:var(--slate-500);margin-bottom:18px;}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.grid-wide{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+
+/* Cards */
+.panel{background:var(--white);border-radius:var(--radius);border:1px solid var(--slate-200);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;}
+.panel-header{padding:16px 22px;border-bottom:1px solid var(--slate-200);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-size:15px;font-weight:700;color:var(--slate-900);}
+.panel-body{padding:22px;}
+
+.stat-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--slate-200);padding:20px 22px;box-shadow:var(--shadow);}
+.stat-card-val{font-size:28px;font-weight:800;color:var(--slate-900);}
+.stat-card-lbl{font-size:12px;color:var(--slate-500);margin-top:2px;}
+
+/* Form */
+.form-group{margin-bottom:16px;}
+.form-label{font-size:13px;font-weight:700;color:var(--slate-700);margin-bottom:5px;}
+.form-input{
+  width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--slate-200);
+  font-size:14px;font-family:var(--font);color:var(--slate-800);outline:none;transition:border-color 0.2s;
+  background:var(--white);
+}
+.form-input:focus{border-color:var(--gold);}
+textarea.form-input{min-height:90px;resize:vertical;line-height:1.5;}
+
+.photo-upload{
+  width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);
+  border:2px dashed var(--slate-300);background:var(--slate-50);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;transition:all 0.2s;color:var(--slate-400);overflow:hidden;
+}
+.photo-upload:hover{border-color:var(--gold);}
+.photo-upload.has-photo{border-style:solid;border-color:var(--green);padding:0;}
+.photo-upload img{width:100%;height:100%;object-fit:cover;}
+.photo-upload svg{width:28px;height:28px;}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;}
+.cat-chip{
+  padding:9px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--slate-200);
+  background:var(--white);text-align:center;cursor:pointer;font-size:12px;
+  font-weight:600;color:var(--slate-600);transition:all 0.15s;font-family:var(--font);
+}
+.cat-chip.selected{border-color:var(--gold);background:var(--gold-bg);color:var(--gold);font-weight:700;}
+
+.star-row{display:flex;gap:6px;}
+.star-row button{background:none;border:none;cursor:pointer;padding:2px;color:var(--slate-300);transition:color 0.15s;}
+.star-row button.filled{color:var(--gold);}
+.star-row button svg{width:26px;height:26px;}
+
+.btn-primary{
+  padding:13px 28px;border-radius:100px;border:none;background:var(--gold);
+  color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;
+  font-family:var(--font);transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-primary:active{transform:scale(0.98);}
+.btn-ghost{
+  padding:10px 20px;border-radius:100px;border:1.5px solid var(--slate-200);
+  background:var(--white);color:var(--slate-600);font-weight:600;font-size:13px;
+  cursor:pointer;font-family:var(--font);transition:all 0.15s;
+}
+.btn-ghost:hover{background:var(--slate-50);}
+
+/* Tracking */
+.tracking-list{display:flex;flex-direction:column;gap:8px;}
+.tracking-card{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;
+  background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-sm);
+  cursor:pointer;transition:all 0.15s;
+}
+.tracking-card:hover{border-color:var(--slate-300);box-shadow:var(--shadow);}
+.tracking-thumb{
+  width:56px;height:56px;border-radius:var(--radius-sm);flex-shrink:0;
+  background:var(--slate-100);overflow:hidden;
+}
+.tracking-thumb img{width:100%;height:100%;object-fit:cover;}
+.tracking-info{flex:1;min-width:0;}
+.tracking-id{font-size:11px;color:var(--slate-400);font-weight:600;}
+.tracking-title{font-size:14px;font-weight:700;color:var(--slate-900);margin:2px 0;}
+.tracking-date{font-size:11px;color:var(--slate-500);}
+.tracking-status{flex-shrink:0;text-align:right;}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;
+  font-size:11px;font-weight:600;white-space:nowrap;
+}
+.status-badge .dot{width:7px;height:7px;border-radius:50%;}
+.status-badge.selesai{background:var(--green-bg);color:var(--green);}
+.status-badge.selesai .dot{background:var(--green);}
+.status-badge.proses{background:var(--gold-bg);color:var(--gold);}
+.status-badge.proses .dot{background:var(--gold);animation:pulse 2s infinite;}
+.status-badge.tinjau{background:var(--blue-bg);color:var(--blue);}
+.status-badge.tinjau .dot{background:var(--blue);}
+.status-badge.masuk{background:var(--slate-100);color:var(--slate-600);}
+.status-badge.masuk .dot{background:var(--slate-400);}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,150,12,0.4)}50%{box-shadow:0 0 0 5px rgba(200,150,12,0)}}
+
+.cat-tag{
+  display:inline-block;padding:3px 8px;border-radius:100px;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;
+}
+.cat-tag.infra{background:#fef3c7;color:#92400e;}
+.cat-tag.pendidikan{background:#dbeafe;color:#1e40af;}
+.cat-tag.kesehatan{background:#fce7f3;color:#9d174d;}
+.cat-tag.bansos{background:#d1fae5;color:#065f46;}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{text-align:left;padding:10px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--slate-500);background:var(--slate-50);border-bottom:1px solid var(--slate-200);}
+.data-table td{padding:11px 16px;border-bottom:1px solid var(--slate-100);color:var(--slate-700);}
+.data-table tr:hover td{background:var(--slate-50);}
+
+/* Progress bar */
+.prog-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;}
+.prog-label span:first-child{font-weight:600;color:var(--slate-700);}
+.prog-label span:last-child{color:var(--slate-500);}
+.prog-bar{height:7px;background:var(--slate-200);border-radius:100px;overflow:hidden;margin-bottom:12px;}
+.prog-fill{height:100%;border-radius:100px;}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;}
+.modal-box{background:var(--white);border-radius:var(--radius-lg);width:90%;max-width:520px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.15);}
+.modal-box-header{padding:16px 22px;border-bottom:1px solid var(--slate-200);display:flex;align-items:center;justify-content:space-between;}
+.modal-box-body{padding:22px;}
+.timeline-item{display:flex;gap:12px;padding:10px 0;}
+.timeline-item:not(:last-child){border-bottom:1px solid var(--slate-100);}
+.timeline-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.timeline-dot.done{background:var(--green-bg);color:var(--green);}
+.timeline-dot.active{background:var(--gold-bg);color:var(--gold);}
+.timeline-dot.wait{background:var(--slate-100);color:var(--slate-400);}
+
+/* Toast */
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--slate-900);color:white;padding:11px 22px;border-radius:100px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:opacity 0.3s;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* Success */
+.success-box{text-align:center;padding:50px 20px;}
+.success-box .icon{width:64px;height:64px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.success-box h3{font-size:18px;font-weight:800;color:var(--slate-900);margin-bottom:6px;}
+.success-box p{font-size:13px;color:var(--slate-500);margin-bottom:20px;line-height:1.6;}
+
+.hidden{display:none!important}
+.page-section{display:none;}
+.page-section.active{display:block;}
+
+@media(max-width:768px){
+  .grid-2,.grid-wide{grid-template-columns:1fr;}
+  .hero{padding:32px 20px;flex-direction:column;text-align:center;}
+  .hero-stats{justify-content:center;}
+  .content{padding:20px;}
+  .topnav{padding:0 16px;}
+  .topnav-links{gap:0;}
+  .topnav-link{padding:8px 10px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand" style="display:flex;align-items:center;gap:24px;">
+    <span>Dewan<span>Connect</span></span>
+    <div class="topnav-links" id="topnavLinks">
+      <button class="topnav-link active" data-page="beranda" onclick="switchPage('beranda')">Beranda</button>
+      <button class="topnav-link" data-page="lapor" onclick="switchPage('lapor')">Sampaikan Aspirasi</button>
+      <button class="topnav-link" data-page="tracking" onclick="switchPage('tracking')">Aspirasi Saya</button>
+      <button class="topnav-link" data-page="kinerja" onclick="switchPage('kinerja')">Kinerja Bu Rina</button>
+    </div>
+  </div>
+  <div class="topnav-dewan">
+    <div class="topnav-avatar">R</div>
+    <div class="topnav-dewan-info">
+      <div class="topnav-dewan-name">Rina Susanti, S.H.</div>
+      <div class="topnav-dewan-role">DPRD • Dapil 3</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-avatar">R</div>
+  <div class="hero-content">
+    <h1>Suara Anda, <span>Langsung ke Bu Rina</span></h1>
+    <p>Platform aspirasi resmi Dapil 3. Sampaikan keluhan, pantau progres, dan lihat sendiri kinerja wakil Anda — transparan, tanpa birokrasi.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">1.247</div><div class="hero-stat-lbl">Aspirasi Masuk</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">87%</div><div class="hero-stat-lbl">Tingkat Respons</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">4.8 ★</div><div class="hero-stat-lbl">Rating Warga</div></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ===== BERANDA ===== -->
+  <div class="page-section active" id="page-beranda">
+    <div class="section-title">Apa yang Bisa Anda Lakukan?</div>
+    <div class="section-sub">Tiga hal utama yang bisa Anda lakukan melalui platform Bu Rina.</div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="stat-card" style="cursor:pointer;border-color:var(--gold-bg);" onclick="switchPage('lapor')">
+        <div style="font-size:32px;margin-bottom:8px;">📸</div>
+        <div style="font-size:15px;font-weight:700;color:var(--slate-900);">Sampaikan Aspirasi</div>
+        <div style="font-size:12px;color:var(--slate-500);margin-top:4px;">Foto, pilih kategori, kirim. Cuma 60 detik. Langsung masuk ke sistem Bu Rina.</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;border-color:var(--blue-bg);" onclick="switchPage('tracking')">
+        <div style="font-size:32px;margin-bottom:8px;">🔍</div>
+        <div style="font-size:15px;font-weight:700;color:var(--slate-900);">Pantau Progres</div>
+        <div style="font-size:12px;color:var(--slate-500);margin-top:4px;">Setiap aspirasi dapat nomor tiket. Notifikasi dikirim tiap status berubah.</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;border-color:var(--green-bg);" onclick="switchPage('kinerja')">
+        <div style="font-size:32px;margin-bottom:8px;">📊</div>
+        <div style="font-size:15px;font-weight:700;color:var(--slate-900);">Lihat Kinerja</div>
+        <div style="font-size:12px;color:var(--slate-500);margin-top:4px;">Dashboard publik Bu Rina — transparan, bisa diakses siapa saja tanpa login.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Update Terbaru dari Bu Rina</div></div>
+      <div class="panel-body">
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--slate-100);">
+          <div style="width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--navy);">R</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;">Bu Dewan Rina <span style="font-size:11px;color:var(--slate-400);font-weight:400;">• Hari ini, 14:30</span></div>
+            <div style="font-size:12px;color:var(--slate-600);margin-top:2px;">Reses di Kelurahan Mekarjaya. 15 aspirasi tercatat — mayoritas infrastruktur.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--slate-100);">
+          <div style="width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--navy);">R</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;">Bu Dewan Rina <span style="font-size:11px;color:var(--slate-400);font-weight:400;">• Kemarin</span></div>
+            <div style="font-size:12px;color:var(--slate-600);margin-top:2px;">Gorong-gorong Jl. Melati RT 03 selesai dikerjakan. Terima kasih Pak Budi sudah melapor.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;padding:12px 0;">
+          <div style="width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--navy);">R</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;">Bu Dewan Rina <span style="font-size:11px;color:var(--slate-400);font-weight:400;">• 2 hari lalu</span></div>
+            <div style="font-size:12px;color:var(--slate-600);margin-top:2px;">Polling: prioritas pembangunan Dapil 3 tahun depan? Suara Anda menentukan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LAPOR ===== -->
+  <div class="page-section" id="page-lapor">
+    <div id="formWrap">
+      <div class="section-title">Sampaikan Aspirasi ke Bu Rina</div>
+      <div class="section-sub">Formulir ini langsung masuk ke sistem tracking Bu Rina. Anda akan dapat nomor tiket untuk memantau progres.</div>
+
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <div class="form-label">Nama Lengkap</div>
+            <input class="form-input" id="namaInput" placeholder="Nama Anda" required>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Nomor HP / WhatsApp</div>
+            <input class="form-input" id="phoneInput" type="tel" placeholder="0812-xxxx-xxxx" required>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Email (opsional)</div>
+            <input class="form-input" id="emailInput" type="email" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Kelurahan</div>
+            <select class="form-input" id="kelInput">
+              <option value="">Pilih Kelurahan</option>
+              <option>Mekarjaya</option><option>Cipete</option><option>Gandaria</option>
+              <option>Pondok Labu</option><option>Cilandak</option><option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Foto Lokasi</div>
+            <div class="photo-upload" id="photoUpload" onclick="document.getElementById('photoInput').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span style="font-size:12px;font-weight:600;">Klik untuk unggah foto</span>
+            </div>
+            <input type="file" accept="image/*" capture="environment" id="photoInput" class="hidden" onchange="handlePhoto(event)">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Kategori Aspirasi</div>
+            <div class="cat-grid" id="catGrid">
+              <button class="cat-chip selected" data-cat="Infrastruktur">🏗️ Infrastruktur</button>
+              <button class="cat-chip" data-cat="Pendidikan">📚 Pendidikan</button>
+              <button class="cat-chip" data-cat="Kesehatan">🏥 Kesehatan</button>
+              <button class="cat-chip" data-cat="Bansos">🤲 Bansos</button>
+              <button class="cat-chip" data-cat="Ekonomi">💼 Ekonomi</button>
+              <button class="cat-chip" data-cat="Keamanan">🛡️ Keamanan</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <div class="form-label">Deskripsi Masalah</div>
+            <textarea class="form-input" id="descText" placeholder="Ceritakan detail masalah Anda: lokasi spesifik, apa yang terjadi, sejak kapan, dan apa dampaknya bagi warga sekitar..." oninput="updateCC()" maxlength="500" rows="4"></textarea>
+            <div style="font-size:11px;color:var(--slate-400);text-align:right;margin-top:2px;" id="cc">0/500</div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Seberapa Mendesak?</div>
+            <div class="star-row" id="starRow">
+              <button data-v="1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-v="2"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-v="3" class="filled"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-v="4"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-v="5"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:4px;" onclick="submitForm()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Kirim ke Bu Rina
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden success-box" id="successWrap">
+      <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h3>Aspirasi Terkirim!</h3>
+      <p>Laporan Anda sudah masuk ke sistem Bu Rina. Nomor tiket Anda: <strong id="ticketOut">#2025-0701</strong>. Simpan nomor ini untuk memantau progres. Anda juga akan menerima notifikasi setiap status berubah.</p>
+      <button class="btn-primary" onclick="resetForm()">Sampaikan Aspirasi Lain</button>
+    </div>
+  </div>
+
+  <!-- ===== TRACKING ===== -->
+  <div class="page-section" id="page-tracking">
+    <div class="section-title">Aspirasi Saya</div>
+    <div class="section-sub">Pantau progres setiap aspirasi yang Anda sampaikan ke Bu Rina. Klik untuk lihat detail.</div>
+
+    <div class="tracking-list" id="trackingList"></div>
+  </div>
+
+  <!-- ===== KINERJA ===== -->
+  <div class="page-section" id="page-kinerja">
+    <div class="section-title">Kinerja Bu Dewan Rina</div>
+    <div class="section-sub">Dashboard publik — transparan, tanpa login. Bisa diakses siapa saja, kapan saja.</div>
+
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="stat-card"><div class="stat-card-val">1.247</div><div class="stat-card-lbl">Total Aspirasi Masuk</div></div>
+      <div class="stat-card"><div class="stat-card-val">835</div><div class="stat-card-lbl">Aspirasi Selesai (67%)</div></div>
+      <div class="stat-card"><div class="stat-card-val">87%</div><div class="stat-card-lbl">Tingkat Respons</div></div>
+      <div class="stat-card"><div class="stat-card-val">4.8 ★</div><div class="stat-card-lbl">Rating Kepuasan Warga</div></div>
+      <div class="stat-card"><div class="stat-card-val">3 hari</div><div class="stat-card-lbl">Rata-rata Waktu Respons</div></div>
+      <div class="stat-card"><div class="stat-card-val">67</div><div class="stat-card-lbl">Kelurahan Terjangkau</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Progress per Kategori</div></div>
+        <div class="panel-body">
+          <div class="prog-label"><span>Infrastruktur</span><span>412/560 (74%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:74%;background:var(--gold);"></div></div>
+          <div class="prog-label"><span>Pendidikan</span><span>189/220 (86%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:86%;background:var(--blue);"></div></div>
+          <div class="prog-label"><span>Kesehatan</span><span>95/130 (73%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:73%;background:var(--green);"></div></div>
+          <div class="prog-label"><span>Bansos</span><span>140/195 (72%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:72%;background:var(--amber);"></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">5 Kelurahan Teratas</div></div>
+        <div class="panel-body" style="padding:0;">
+          <table class="data-table">
+            <thead><tr><th>Kelurahan</th><th>Masuk</th><th>Selesai</th><th>Rating</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Mekarjaya</td><td>187</td><td>142</td><td>4.9 ★</td></tr>
+              <tr><td style="font-weight:600;">Cipete</td><td>165</td><td>118</td><td>4.7 ★</td></tr>
+              <tr><td style="font-weight:600;">Gandaria</td><td>143</td><td>97</td><td>4.8 ★</td></tr>
+              <tr><td style="font-weight:600;">Pondok Labu</td><td>128</td><td>89</td><td>4.6 ★</td></tr>
+              <tr><td style="font-weight:600;">Cilandak</td><td>112</td><td>78</td><td>4.8 ★</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <div class="panel-header"><div class="panel-title">Agenda Reses Terdekat</div></div>
+      <div class="panel-body">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--slate-100);">
+          <div style="text-align:center;min-width:44px;font-size:18px;font-weight:800;color:var(--gold);">15<small style="display:block;font-size:10px;color:var(--slate-500);">JUN</small></div>
+          <div><div style="font-size:13px;font-weight:700;">Reses — Kelurahan Cipete</div><div style="font-size:11px;color:var(--slate-500);">09:00 • Balai Warga Cipete</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--slate-100);">
+          <div style="text-align:center;min-width:44px;font-size:18px;font-weight:800;color:var(--gold);">22<small style="display:block;font-size:10px;color:var(--slate-500);">JUN</small></div>
+          <div><div style="font-size:13px;font-weight:700;">Reses — Kelurahan Gandaria</div><div style="font-size:11px;color:var(--slate-500);">09:00 • Aula Kelurahan</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+          <div style="text-align:center;min-width:44px;font-size:18px;font-weight:800;color:var(--gold);">29<small style="display:block;font-size:10px;color:var(--slate-500);">JUN</small></div>
+          <div><div style="font-size:13px;font-weight:700;">Reses Virtual — Seluruh Dapil 3</div><div style="font-size:11px;color:var(--slate-500);">14:00 • Online — semua warga bisa ikut</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-box-header">
+      <h3 style="font-size:15px;font-weight:800;" id="modalTitle">Detail Aspirasi</h3>
+      <button style="background:none;border:none;cursor:pointer;color:var(--slate-500);" onclick="closeModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-box-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== API CONFIG =====
+const API = '/api';
+let allAspirasi = [];
+
+// ===== LOAD ASPIRASI =====
+async function loadAspirasi() {
+  try {
+    const r = await fetch(API + '/aspirasi');
+    allAspirasi = await r.json();
+    renderTracking();
+    renderKinerjaStats();
+  } catch(e) { console.error('Load error:', e); }
+}
+
+// ===== RENDER TRACKING =====
+function renderTracking(){
+  const container = document.getElementById('trackingList');
+  if (!container) return;
+  if (allAspirasi.length === 0) {
+    container.innerHTML = '<div class="empty-state"><p style="margin-top:8px;">Belum ada aspirasi. <a href="javascript:switchPage(\'lapor\')" style="color:var(--gold);font-weight:600;">Sampaikan aspirasi pertama Anda →</a></p></div>';
+    return;
+  }
+  const catClass = {Infrastruktur:'infra',Pendidikan:'pendidikan',Kesehatan:'kesehatan',Bansos:'bansos',Ekonomi:'ekonomi',Keamanan:'ekonomi'};
+  const statusMap = {masuk:{cls:'masuk',txt:'Baru Masuk'},tinjau:{cls:'tinjau',txt:'Ditinjau'},proses:{cls:'proses',txt:'Diproses'},tunda:{cls:'masuk',txt:'Menunggu'},selesai:{cls:'selesai',txt:'Selesai'}};
+  container.innerHTML = allAspirasi.map(a => {
+    const st = statusMap[a.status] || {cls:'masuk',txt:a.status};
+    const cc = catClass[a.category] || 'infra';
+    const emoji = {Infrastruktur:'🏗️',Pendidikan:'📚',Kesehatan:'🏥',Bansos:'🤲',Ekonomi:'💼',Keamanan:'🛡️'}[a.category]||'🏗️';
+    return `<div class="tracking-card" onclick="openDetail(${a.id})">
+      <div class="tracking-thumb" style="background:var(--slate-100);display:flex;align-items:center;justify-content:center;font-size:24px;">${emoji}</div>
+      <div class="tracking-info">
+        <span class="cat-tag ${cc}">${a.category}</span>
+        <span class="tracking-id" style="margin-left:6px;">${a.ticket_id}</span>
+        <div class="tracking-title">${a.title||'(tanpa judul)'}</div>
+        <div class="tracking-date">${a.created_at||''}</div>
+      </div>
+      <div class="tracking-status"><span class="status-badge ${st.cls}"><span class="dot"></span>${st.txt}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ===== RENDER KINERJA STATS =====
+async function renderKinerjaStats() {
+  try {
+    const r = await fetch(API + '/stats');
+    const s = await r.json();
+    const grid = document.querySelector('#page-kinerja .grid-3');
+    if (grid) {
+      grid.innerHTML = `
+        <div class="stat-card"><div class="stat-card-val">${s.total}</div><div class="stat-card-lbl">Total Aspirasi Masuk</div></div>
+        <div class="stat-card"><div class="stat-card-val">${s.selesai}</div><div class="stat-card-lbl">Aspirasi Selesai (${s.total>0?Math.round(s.selesai/s.total*100):0}%)</div></div>
+        <div class="stat-card"><div class="stat-card-val">${s.tingkat_respon}%</div><div class="stat-card-lbl">Tingkat Respons</div></div>
+        <div class="stat-card"><div class="stat-card-val">${s.rating} ★</div><div class="stat-card-lbl">Rating Kepuasan Warga</div></div>
+        <div class="stat-card"><div class="stat-card-val">${s.avg_response_days} hari</div><div class="stat-card-lbl">Rata-rata Waktu Respons</div></div>
+        <div class="stat-card"><div class="stat-card-val">67</div><div class="stat-card-lbl">Kelurahan Terjangkau</div></div>`;
+    }
+  } catch(e) { console.error('Stats error:', e); }
+}
+
+// ===== NAVIGATION =====
+function switchPage(p){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.topnav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const link = document.querySelector(`.topnav-link[data-page="${p}"]`);
+  if(link) link.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (p === 'tracking') loadAspirasi();
+  if (p === 'kinerja') loadAspirasi();
+}
+
+// ===== PHOTO =====
+function handlePhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=function(ev){
+    const u=document.getElementById('photoUpload');u.classList.add('has-photo');
+    u.innerHTML=`<img src="${ev.target.result}" alt="Foto">`;
+  };r.readAsDataURL(f);
+}
+
+// ===== CATEGORY =====
+let selCat='Infrastruktur';
+document.getElementById('catGrid').addEventListener('click',function(e){
+  if(e.target.classList.contains('cat-chip')){
+    document.querySelectorAll('#catGrid .cat-chip').forEach(c=>c.classList.remove('selected'));
+    e.target.classList.add('selected');selCat=e.target.dataset.cat;
+  }
+});
+
+// ===== STARS =====
+let selStar=3;
+document.getElementById('starRow').addEventListener('click',function(e){
+  const b=e.target.closest('button');if(!b)return;
+  selStar=parseInt(b.dataset.v);
+  document.querySelectorAll('#starRow button').forEach((s,i)=>s.classList.toggle('filled',i<selStar));
+});
+
+// ===== CHAR COUNT =====
+function updateCC(){document.getElementById('cc').textContent=document.getElementById('descText').value.length+'/500';}
+
+// ===== SUBMIT =====
+async function submitForm(){
+  const d=document.getElementById('descText').value.trim();
+  const nama = document.getElementById('namaInput').value.trim();
+  const phone = document.getElementById('phoneInput').value.trim();
+  if(!d){toast('Mohon isi deskripsi aspirasi Anda');return;}
+  if(d.length<10){toast('Deskripsi terlalu singkat');return;}
+  if(!nama){toast('Mohon isi nama lengkap Anda');return;}
+  if(!phone){toast('Mohon isi nomor HP/WA');return;}
+  try {
+    const r = await fetch(API + '/aspirasi', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        title: d.substring(0,60), description: d, category: selCat, priority: selStar,
+        pelapor_nama: nama, pelapor_phone: phone,
+        pelapor_email: document.getElementById('emailInput').value.trim(),
+        kelurahan: document.getElementById('kelInput').value
+      })
+    });
+    const result = await r.json();
+    document.getElementById('ticketOut').textContent = result.ticket_id;
+    document.getElementById('formWrap').classList.add('hidden');
+    document.getElementById('successWrap').classList.remove('hidden');
+    toast('Aspirasi terkirim — ' + result.ticket_id);
+  } catch(e) { toast('Gagal mengirim aspirasi'); }
+}
+function resetForm(){
+  document.getElementById('descText').value='';updateCC();
+  document.getElementById('namaInput').value='';
+  document.getElementById('phoneInput').value='';
+  document.getElementById('emailInput').value='';
+  document.getElementById('kelInput').value='';
+  const u=document.getElementById('photoUpload');u.classList.remove('has-photo');
+  u.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span style="font-size:12px;font-weight:600;">Klik untuk unggah foto</span>';
+  document.querySelectorAll('#catGrid .cat-chip').forEach((c,i)=>c.classList.toggle('selected',i===0));selCat='Infrastruktur';
+  selStar=3;document.querySelectorAll('#starRow button').forEach((s,i)=>s.classList.toggle('filled',i<3));
+  document.getElementById('formWrap').classList.remove('hidden');
+  document.getElementById('successWrap').classList.add('hidden');
+}
+
+// ===== MODAL =====
+async function openDetail(id){
+  try {
+    const r = await fetch(API + '/aspirasi/' + id);
+    const a = await r.json();
+    if (!a || a.error) return;
+    const catClass = {Infrastruktur:'infra',Pendidikan:'pendidikan',Kesehatan:'kesehatan',Bansos:'bansos',Ekonomi:'ekonomi',Keamanan:'ekonomi'}[a.category]||'infra';
+    const statusMap = {masuk:{cls:'masuk',txt:'Baru Masuk'},tinjau:{cls:'tinjau',txt:'Ditinjau'},proses:{cls:'proses',txt:'Diproses'},tunda:{cls:'masuk',txt:'Menunggu'},selesai:{cls:'selesai',txt:'Selesai'}};
+    const st = statusMap[a.status] || {cls:'masuk',txt:a.status};
+    document.getElementById('modalTitle').textContent = a.ticket_id + ' — ' + a.title;
+    let h = `<span class="cat-tag ${catClass}">${a.category}</span> <span class="status-badge ${st.cls}" style="margin-left:6px;"><span class="dot"></span>${st.txt}</span>
+      <p style="font-size:12px;color:var(--slate-500);margin:8px 0;">${a.created_at||''} • ${a.kelurahan||'Dapil 3'} • Prioritas: ${'★'.repeat(a.priority)}</p>
+      ${a.pelapor_nama ? `<div style="font-size:12px;color:var(--slate-600);margin-bottom:8px;display:flex;gap:16px;"><span>👤 ${a.pelapor_nama}</span>${a.pelapor_phone ? `<span>📱 ${a.pelapor_phone}</span>` : ''}${a.pelapor_email ? `<span>✉️ ${a.pelapor_email}</span>` : ''}</div>` : ''}
+      <p style="font-size:13px;color:var(--slate-700);line-height:1.5;background:var(--slate-50);padding:12px;border-radius:8px;margin-bottom:12px;">${a.description||''}</p>
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Riwayat Progres</div>`;
+    if (a.timeline && a.timeline.length > 0) {
+      a.timeline.forEach(t => {
+        h += `<div class="timeline-item"><div class="timeline-dot ${t.status}">${t.status==='done'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':t.status==='active'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>'}</div><div><div style="font-size:13px;font-weight:700;">${t.title}</div><div style="font-size:12px;color:var(--slate-500);">${t.description}</div><div style="font-size:11px;color:var(--slate-400);">${t.created_at}</div></div></div>`;
+      });
+    } else {
+      h += '<p style="font-size:12px;color:var(--slate-400);">Belum ada riwayat progres.</p>';
+    }
+    document.getElementById('modalBody').innerHTML = h;
+    document.getElementById('modal').classList.remove('hidden');
+  } catch(e) { toast('Gagal memuat detail'); }
+}
+function closeModal(e){if(e&&e.target!==document.getElementById('modal'))return;document.getElementById('modal').classList.add('hidden');}
+
+// ===== TOAST =====
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
+
+// ===== INIT =====
+loadAspirasi();
+</script>
+</body>
+</html>

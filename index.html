@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DewanConnect — Rina Susanti, Dapil 3</title>
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<style>
+/* ============================================= */
+/* DESIGN SYSTEM                                  */
+/* ============================================= */
+:root {
+  --navy:#0a1628; --navy-light:#132038; --navy-hover:#1a2d45;
+  --gold:#c8960c; --gold-light:#e8b41c; --gold-bg:#fef9e7; --gold-bg-hover:#fef3c7;
+  --slate-900:#0f172a; --slate-800:#1e293b; --slate-700:#334155; --slate-600:#475569;
+  --slate-500:#64748b; --slate-400:#94a3b8; --slate-300:#cbd5e1; --slate-200:#e2e8f0;
+  --slate-100:#f1f5f9; --slate-50:#f8fafc;
+  --white:#ffffff;
+  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
+  --amber:#d97706; --amber-bg:#fffbeb;
+  --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#bfdbfe;
+  --red:#dc2626; --red-bg:#fef2f2;
+  --sidebar-w:240px;
+  --header-h:56px;
+  --radius:10px; --radius-sm:8px; --radius-lg:14px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.04);
+  --shadow:0 1px 3px rgba(0,0,0,0.07);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.06);
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{
+  font-family:var(--font);background:#f1f5f9;color:var(--slate-800);
+  min-height:100%;-webkit-font-smoothing:antialiased;display:flex;
+}
+
+/* ---- SIDEBAR ---- */
+.sidebar{
+  width:var(--sidebar-w);min-height:100vh;background:var(--navy);color:var(--white);
+  display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;
+  z-index:60;transition:transform 0.25s;overflow-y:auto;
+}
+.sidebar-brand{
+  padding:16px 20px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;height:var(--header-h);
+}
+.sidebar-brand-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;color:var(--navy);
+}
+.sidebar-brand-text{font-size:16px;font-weight:700;}
+.sidebar-brand-text span{color:var(--gold-light);}
+
+.sidebar-dewan{
+  padding:16px 20px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.sidebar-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;color:var(--navy);
+}
+.sidebar-dewan-info{line-height:1.2;}
+.sidebar-dewan-name{font-size:13px;font-weight:700;}
+.sidebar-dewan-role{font-size:10px;color:var(--slate-400);}
+
+.sidebar-nav{flex:1;padding:12px 0;}
+.sidebar-section{padding:8px 20px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--slate-500);}
+.sidebar-link{
+  display:flex;align-items:center;gap:10px;padding:10px 20px;margin:1px 8px;
+  border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--slate-400);
+  text-decoration:none;cursor:pointer;transition:all 0.15s;border:none;background:none;width:calc(100% - 16px);text-align:left;font-family:var(--font);
+}
+.sidebar-link:hover{background:rgba(255,255,255,0.05);color:var(--white);}
+.sidebar-link.active{background:rgba(200,150,12,0.12);color:var(--gold-light);}
+.sidebar-link svg{width:18px;height:18px;flex-shrink:0;}
+.sidebar-badge{
+  margin-left:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;
+  background:var(--red);color:var(--white);
+}
+.sidebar-badge.gold{background:var(--gold);color:var(--navy);}
+
+/* ---- MAIN ---- */
+.main-wrap{
+  flex:1;margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-height:100vh;
+}
+.topbar{
+  height:var(--header-h);background:var(--white);border-bottom:1px solid var(--slate-200);
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;
+  position:sticky;top:0;z-index:40;flex-shrink:0;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-breadcrumb{font-size:13px;color:var(--slate-500);}
+.topbar-breadcrumb strong{color:var(--slate-900);}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.topbar-btn{
+  background:none;border:none;color:var(--slate-500);cursor:pointer;padding:6px;
+  border-radius:8px;display:flex;align-items:center;transition:all 0.15s;
+}
+.topbar-btn:hover{background:var(--slate-100);color:var(--slate-700);}
+.topbar-btn svg{width:20px;height:20px;}
+
+.menu-toggle{
+  display:none;background:none;border:none;color:var(--slate-700);cursor:pointer;
+  padding:6px;border-radius:6px;align-items:center;
+}
+.menu-toggle:hover{background:var(--slate-100);}
+.menu-toggle svg{width:22px;height:22px;}
+
+.content{flex:1;padding:24px 28px;overflow-y:auto;}
+
+/* ---- PAGE ---- */
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:22px;font-weight:800;color:var(--slate-900);margin-bottom:4px;}
+.page-subtitle{font-size:13px;color:var(--slate-500);margin-bottom:24px;}
+
+/* ---- KPI CARDS ---- */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px;}
+.kpi-card{
+  background:var(--white);border-radius:var(--radius);padding:20px 22px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--slate-200);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.kpi-icon{
+  width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;
+}
+.kpi-icon.gold{background:var(--gold-bg);color:var(--gold);}
+.kpi-icon.green{background:var(--green-bg);color:var(--green);}
+.kpi-icon.blue{background:var(--blue-bg);color:var(--blue);}
+.kpi-icon.amber{background:var(--amber-bg);color:var(--amber);}
+.kpi-icon svg{width:20px;height:20px;}
+.kpi-body{flex:1}
+.kpi-value{font-size:26px;font-weight:800;color:var(--slate-900);line-height:1;}
+.kpi-label{font-size:12px;color:var(--slate-500);margin-top:3px;}
+.kpi-change{font-size:11px;font-weight:600;margin-top:2px;}
+.kpi-change.up{color:var(--green)}
+.kpi-change.down{color:var(--red)}
+
+/* ---- DATA TABLE ---- */
+.panel{
+  background:var(--white);border-radius:var(--radius);border:1px solid var(--slate-200);
+  box-shadow:var(--shadow-sm);margin-bottom:20px;overflow:hidden;
+}
+.panel-header{
+  padding:16px 22px;border-bottom:1px solid var(--slate-200);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.panel-title{font-size:15px;font-weight:700;color:var(--slate-900);}
+.panel-actions{display:flex;gap:8px;}
+.panel-body{padding:0;overflow-x:auto;}
+
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{
+  text-align:left;padding:11px 16px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.5px;color:var(--slate-500);
+  background:var(--slate-50);border-bottom:1px solid var(--slate-200);white-space:nowrap;
+}
+.data-table td{
+  padding:12px 16px;border-bottom:1px solid var(--slate-100);color:var(--slate-700);
+  vertical-align:middle;
+}
+.data-table tr:hover td{background:var(--slate-50);}
+.data-table tr:last-child td{border-bottom:none;}
+
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;
+  font-size:11px;font-weight:600;white-space:nowrap;
+}
+.status-badge .dot{width:7px;height:7px;border-radius:50%;}
+.status-badge.selesai{background:var(--green-bg);color:var(--green);}
+.status-badge.selesai .dot{background:var(--green);}
+.status-badge.proses{background:var(--gold-bg);color:var(--gold);}
+.status-badge.proses .dot{background:var(--gold);animation:pulse 2s infinite;}
+.status-badge.masuk{background:var(--blue-bg);color:var(--blue);}
+.status-badge.masuk .dot{background:var(--blue);}
+.status-badge.tunda{background:var(--slate-100);color:var(--slate-600);}
+.status-badge.tunda .dot{background:var(--slate-400);}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,150,12,0.4)}50%{box-shadow:0 0 0 5px rgba(200,150,12,0)}}
+
+.cat-tag{
+  display:inline-block;padding:3px 9px;border-radius:100px;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;
+}
+.cat-tag.infra{background:#fef3c7;color:#92400e;}
+.cat-tag.pendidikan{background:#dbeafe;color:#1e40af;}
+.cat-tag.kesehatan{background:#fce7f3;color:#9d174d;}
+.cat-tag.bansos{background:#d1fae5;color:#065f46;}
+.cat-tag.ekonomi{background:#ede9fe;color:#5b21b6;}
+
+.btn-sm{
+  padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;
+  border:none;cursor:pointer;font-family:var(--font);transition:all 0.15s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+}
+.btn-sm.primary{background:var(--gold);color:var(--navy);}
+.btn-sm.primary:hover{background:var(--gold-light);}
+.btn-sm.ghost{background:var(--white);color:var(--slate-600);border:1px solid var(--slate-200);}
+.btn-sm.ghost:hover{background:var(--slate-50);}
+
+/* ---- TRACKING VIEW ---- */
+.tracking-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.tracking-col{
+  background:var(--slate-50);border-radius:var(--radius);padding:14px;
+  border:1px solid var(--slate-200);
+}
+.tracking-col-header{
+  font-size:13px;font-weight:700;color:var(--slate-700);margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tracking-col-count{font-size:11px;color:var(--slate-400);}
+.tracking-card{
+  background:var(--white);border-radius:var(--radius-sm);padding:12px 14px;
+  margin-bottom:8px;box-shadow:var(--shadow-sm);border:1px solid var(--slate-100);
+  cursor:pointer;transition:all 0.15s;
+}
+.tracking-card:hover{box-shadow:var(--shadow);border-color:var(--slate-300);}
+.tracking-card-id{font-size:10px;color:var(--slate-400);font-weight:600;}
+.tracking-card-title{font-size:13px;font-weight:700;color:var(--slate-900);margin:3px 0;}
+.tracking-card-meta{font-size:11px;color:var(--slate-500);display:flex;gap:10px;}
+
+/* ---- TWO COLUMN ---- */
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-2col-wide{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+
+/* ---- FEED (secondary) ---- */
+.feed-item{
+  padding:16px 0;border-bottom:1px solid var(--slate-100);
+  display:flex;gap:12px;
+}
+.feed-item:last-child{border-bottom:none;}
+.feed-avatar{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:var(--navy);
+}
+.feed-content{flex:1;}
+.feed-author{font-size:13px;font-weight:700;color:var(--slate-900);}
+.feed-time{font-size:11px;color:var(--slate-400);}
+.feed-text{font-size:12px;color:var(--slate-600);margin-top:2px;line-height:1.5;}
+
+/* ---- LAPOR FORM (web layout) ---- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-grid .form-full{grid-column:1/-1;}
+.form-group{margin-bottom:18px;}
+.form-label{font-size:13px;font-weight:700;color:var(--slate-700);margin-bottom:5px;}
+.form-input{
+  width:100%;padding:10px 14px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--slate-200);font-size:14px;font-family:var(--font);
+  color:var(--slate-800);outline:none;transition:border-color 0.2s;background:var(--white);
+}
+.form-input:focus{border-color:var(--gold);}
+textarea.form-input{min-height:100px;resize:vertical;line-height:1.5;}
+
+.photo-upload{
+  width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);
+  border:2px dashed var(--slate-300);background:var(--slate-50);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;transition:all 0.2s;color:var(--slate-400);overflow:hidden;
+}
+.photo-upload:hover{border-color:var(--gold);background:var(--gold-bg);}
+.photo-upload.has-photo{border-style:solid;border-color:var(--green);padding:0;}
+.photo-upload img{width:100%;height:100%;object-fit:cover;}
+.photo-upload svg{width:32px;height:32px;}
+
+.category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;}
+.cat-chip{
+  padding:10px;border-radius:var(--radius-sm);border:1.5px solid var(--slate-200);
+  background:var(--white);text-align:center;cursor:pointer;font-size:12px;
+  font-weight:600;color:var(--slate-600);transition:all 0.15s;font-family:var(--font);
+}
+.cat-chip.selected{border-color:var(--gold);background:var(--gold-bg);color:var(--gold);}
+
+.priority-stars{display:flex;gap:6px;}
+.priority-stars button{background:none;border:none;cursor:pointer;padding:2px;color:var(--slate-300);transition:color 0.15s;}
+.priority-stars button.filled{color:var(--gold);}
+.priority-stars button svg{width:28px;height:28px;}
+
+.btn-primary{
+  padding:13px 32px;border-radius:100px;border:none;background:var(--gold);
+  color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;
+  font-family:var(--font);transition:all 0.2s;
+}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-primary:active{transform:scale(0.98);}
+
+/* ---- MODAL ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;}
+.modal-box{background:var(--white);border-radius:var(--radius-lg);width:90%;max-width:520px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.15);}
+.modal-box-header{padding:18px 22px;border-bottom:1px solid var(--slate-200);display:flex;align-items:center;justify-content:space-between;}
+.modal-box-body{padding:22px;}
+.timeline-item{display:flex;gap:14px;padding:12px 0;}
+.timeline-item:not(:last-child){border-bottom:1px solid var(--slate-100);}
+.timeline-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.timeline-dot.done{background:var(--green-bg);color:var(--green);}
+.timeline-dot.active{background:var(--gold-bg);color:var(--gold);}
+.timeline-dot.wait{background:var(--slate-100);color:var(--slate-400);}
+
+/* ---- TOAST ---- */
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--slate-900);color:white;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:opacity 0.3s;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* ---- EMPTY ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--slate-400);}
+.empty-state svg{width:56px;height:56px;margin-bottom:16px;}
+
+.hidden{display:none!important}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:860px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 30px rgba(0,0,0,0.3);}
+  .main-wrap{margin-left:0;}
+  .menu-toggle{display:flex;}
+  .grid-2col,.grid-2col-wide{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .tracking-columns{grid-template-columns:1fr;}
+  .content{padding:16px;}
+  .topbar{padding:0 16px;}
+}
+@media(min-width:861px){
+  .sidebar{transform:translateX(0)!important;}
+  .sidebar-overlay{display:none!important;}
+}
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:55;
+}
+.sidebar-overlay.show{display:block;}
+@media(max-width:860px){
+  .sidebar-overlay.show{display:block;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">D</div>
+    <div class="sidebar-brand-text">Dewan<span>Connect</span></div>
+  </div>
+  <div class="sidebar-dewan">
+    <div class="sidebar-avatar">R</div>
+    <div class="sidebar-dewan-info">
+      <div class="sidebar-dewan-name">Rina Susanti, S.H.</div>
+      <div class="sidebar-dewan-role">Komisi III • Dapil 3</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section">Operasional</div>
+    <button class="sidebar-link active" data-page="dashboard" onclick="navTo('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="sidebar-link" data-page="tracking" onclick="navTo('tracking')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      Tracking Aspirasi
+      <span class="sidebar-badge">312</span>
+    </button>
+    <button class="sidebar-link" data-page="lapor" onclick="navTo('lapor')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      Aspirasi Baru
+    </button>
+
+    <div class="sidebar-section" style="margin-top:8px;">Monitoring</div>
+    <button class="sidebar-link" data-page="kinerja" onclick="navTo('kinerja')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Kinerja Publik
+    </button>
+    <button class="sidebar-link" data-page="laporan" onclick="navTo('laporan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Laporan
+    </button>
+
+    <div class="sidebar-section" style="margin-top:8px;">Komunikasi</div>
+    <button class="sidebar-link" data-page="feed" onclick="navTo('feed')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Feed & Update
+    </button>
+    <button class="sidebar-link" data-page="tanya" onclick="navTo('tanya')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Tanya Dewan
+      <span class="sidebar-badge gold">5</span>
+    </button>
+  </nav>
+</aside>
+
+<!-- MAIN AREA -->
+<div class="main-wrap">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="openSidebar()" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-breadcrumb" id="breadcrumb">Dashboard <strong>Ringkasan Kinerja</strong></div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" title="Notifikasi" onclick="showToast('3 notifikasi baru')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="topbar-btn" title="Pengaturan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content" id="contentArea">
+
+    <!-- ========== DASHBOARD ========== -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-title">Dashboard</div>
+      <div class="page-subtitle">Ringkasan kinerja dan aspirasi — diperbarui real-time</div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div class="kpi-body"><div class="kpi-value">835</div><div class="kpi-label">Aspirasi Selesai</div><div class="kpi-change up">↑ 12% bulan ini</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div>
+          <div class="kpi-body"><div class="kpi-value">1.247</div><div class="kpi-label">Total Aspirasi Masuk</div><div class="kpi-change up">↑ 8% dari tahun lalu</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="kpi-body"><div class="kpi-value">87%</div><div class="kpi-label">Tingkat Respons</div><div class="kpi-change up">Target: 85% ✓</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="kpi-body"><div class="kpi-value">3 hari</div><div class="kpi-label">Rata-rata Waktu Respons</div><div class="kpi-change down">↓ 40% lebih cepat</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2col-wide">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Aspirasi Terbaru — Perlu Tindak Lanjut</div>
+            <a href="#" class="btn-sm ghost" onclick="navTo('tracking');return false;">Lihat Semua →</a>
+          </div>
+          <div class="panel-body">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Kategori</th><th>Deskripsi</th><th>Prioritas</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;font-size:12px;">#2025-0642</td>
+                  <td><span class="cat-tag infra">Infrastruktur</span></td>
+                  <td>Gorong-gorong mampet — Jl. Melati RT 03</td>
+                  <td>★★★★★</td>
+                  <td><span class="status-badge proses"><span class="dot"></span>Diproses</span></td>
+                  <td><button class="btn-sm ghost" onclick="openDetail(0)">Detail</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-size:12px;">#2025-0638</td>
+                  <td><span class="cat-tag infra">Infrastruktur</span></td>
+                  <td>Jalan berlubang — Perumahan Citra 3</td>
+                  <td>★★★★☆</td>
+                  <td><span class="status-badge masuk"><span class="dot"></span>Ditinjau</span></td>
+                  <td><button class="btn-sm ghost" onclick="openDetail(2)">Detail</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-size:12px;">#2025-0631</td>
+                  <td><span class="cat-tag pendidikan">Pendidikan</span></td>
+                  <td>Permohonan informasi beasiswa</td>
+                  <td>★★★☆☆</td>
+                  <td><span class="status-badge masuk"><span class="dot"></span>Ditinjau</span></td>
+                  <td><button class="btn-sm ghost" onclick="openDetail(3)">Detail</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-size:12px;">#2025-0625</td>
+                  <td><span class="cat-tag bansos">Bansos</span></td>
+                  <td>Bantuan untuk lansia — Kel. Cipete</td>
+                  <td>★★★★★</td>
+                  <td><span class="status-badge tunda"><span class="dot"></span>Menunggu OPD</span></td>
+                  <td><button class="btn-sm ghost" onclick="openDetail(4)">Detail</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header"><div class="panel-title">Progress Aspirasi per Kategori</div></div>
+            <div class="panel-body" style="padding:16px 22px;">
+              <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:600;">Infrastruktur</span><span style="color:var(--slate-500);">412 dari 560</span></div><div style="height:7px;background:var(--slate-200);border-radius:100px;"><div style="height:100%;width:74%;background:var(--gold);border-radius:100px;"></div></div></div>
+              <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:600;">Pendidikan</span><span style="color:var(--slate-500);">189 dari 220</span></div><div style="height:7px;background:var(--slate-200);border-radius:100px;"><div style="height:100%;width:86%;background:var(--blue);border-radius:100px;"></div></div></div>
+              <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:600;">Kesehatan</span><span style="color:var(--slate-500);">95 dari 130</span></div><div style="height:7px;background:var(--slate-200);border-radius:100px;"><div style="height:100%;width:73%;background:var(--green);border-radius:100px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:600;">Bansos</span><span style="color:var(--slate-500);">140 dari 195</span></div><div style="height:7px;background:var(--slate-200);border-radius:100px;"><div style="height:100%;width:72%;background:var(--amber);border-radius:100px;"></div></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Aktivitas Terbaru</div></div>
+            <div class="panel-body" style="padding:0 22px;">
+              <div class="feed-item">
+                <div class="feed-avatar">R</div>
+                <div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• 14:30</span></div><div class="feed-text">Turun ke Kelurahan Mekarjaya. 15 aspirasi tercatat.</div></div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-avatar">R</div>
+                <div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• Kemarin</span></div><div class="feed-text">Gorong-gorong Jl. Melati selesai dikerjakan. Terima kasih Pak Budi!</div></div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-avatar">R</div>
+                <div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• 2 hari lalu</span></div><div class="feed-text">Polling prioritas Dapil 3 tahun depan — suara Anda menentukan.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TRACKING ========== -->
+    <div class="page" id="page-tracking">
+      <div class="page-title">Tracking Aspirasi</div>
+      <div class="page-subtitle">Pantau status setiap aspirasi. Drag-and-drop untuk update status.</div>
+
+      <div class="tracking-columns">
+        <div class="tracking-col">
+          <div class="tracking-col-header">📥 Masuk <span class="tracking-col-count">23</span></div>
+          <div class="tracking-card"><div class="tracking-card-id">#2025-0645</div><div class="tracking-card-title">Lampu jalan mati — Jl. Kenanga</div><div class="tracking-card-meta"><span>🏗️ Infrastruktur</span><span>★★★★☆</span></div></div>
+          <div class="tracking-card"><div class="tracking-card-id">#2025-0646</div><div class="tracking-card-title">Permohonan bantuan UKM</div><div class="tracking-card-meta"><span>💼 Ekonomi</span><span>★★★★★</span></div></div>
+        </div>
+        <div class="tracking-col">
+          <div class="tracking-col-header">🔍 Ditinjau <span class="tracking-col-count">15</span></div>
+          <div class="tracking-card" onclick="openDetail(3)"><div class="tracking-card-id">#2025-0631</div><div class="tracking-card-title">Informasi beasiswa — Dinas Pendidikan</div><div class="tracking-card-meta"><span>📚 Pendidikan</span><span>★★★☆☆</span></div></div>
+          <div class="tracking-card"><div class="tracking-card-id">#2025-0638</div><div class="tracking-card-title">Jalan berlubang — Perumahan Citra 3</div><div class="tracking-card-meta"><span>🏗️ Infrastruktur</span><span>★★★★☆</span></div></div>
+        </div>
+        <div class="tracking-col">
+          <div class="tracking-col-header">⚙️ Diproses <span class="tracking-col-count">48</span></div>
+          <div class="tracking-card" onclick="openDetail(0)"><div class="tracking-card-id">#2025-0642</div><div class="tracking-card-title">Gorong-gorong mampet — Jl. Melati RT 03</div><div class="tracking-card-meta"><span>🏗️ Infrastruktur</span><span>Dinas PUPR</span></div></div>
+          <div class="tracking-card"><div class="tracking-card-id">#2025-0625</div><div class="tracking-card-title">Bantuan lansia — Kel. Cipete</div><div class="tracking-card-meta"><span>🤲 Bansos</span><span>Dinas Sosial</span></div></div>
+        </div>
+        <div class="tracking-col">
+          <div class="tracking-col-header">✅ Selesai <span class="tracking-col-count">835</span></div>
+          <div class="tracking-card" onclick="openDetail(1)"><div class="tracking-card-id">#2025-0581</div><div class="tracking-card-title">Lampu penerangan Jl. Anggrek</div><div class="tracking-card-meta"><span>🏗️ Infrastruktur</span><span>3 Jun 2025</span></div></div>
+          <div class="tracking-card"><div class="tracking-card-id">#2025-0572</div><div class="tracking-card-title">Perbaikan posyandu Kel. Mekarjaya</div><div class="tracking-card-meta"><span>🏥 Kesehatan</span><span>28 Mei 2025</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== LAPOR ========== -->
+    <div class="page" id="page-lapor">
+      <div class="page-title">Aspirasi Baru</div>
+      <div class="page-subtitle">Catat aspirasi warga — langsung masuk ke sistem tracking.</div>
+      <div class="form-grid" id="formSection">
+        <div>
+          <div class="form-group">
+            <div class="form-label">Foto Lokasi</div>
+            <div class="photo-upload" id="photoUpload" onclick="document.getElementById('photoInput').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Ketuk untuk unggah foto</span>
+            </div>
+            <input type="file" accept="image/*" capture="environment" id="photoInput" class="hidden" onchange="handlePhoto(event)">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Kategori</div>
+            <div class="category-grid" id="categoryGrid">
+              <button class="cat-chip selected" data-cat="Infrastruktur">🏗️ Infrastruktur</button>
+              <button class="cat-chip" data-cat="Pendidikan">📚 Pendidikan</button>
+              <button class="cat-chip" data-cat="Kesehatan">🏥 Kesehatan</button>
+              <button class="cat-chip" data-cat="Bansos">🤲 Bansos</button>
+              <button class="cat-chip" data-cat="Ekonomi">💼 Ekonomi</button>
+              <button class="cat-chip" data-cat="Keamanan">🛡️ Keamanan</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <div class="form-label">Deskripsi Aspirasi</div>
+            <textarea class="form-input" id="descText" placeholder="Ceritakan detail masalah: lokasi, apa yang terjadi, sejak kapan..." oninput="updateCharCount()" maxlength="500" rows="4"></textarea>
+            <div style="font-size:11px;color:var(--slate-400);text-align:right;margin-top:2px;" id="charCount">0/500</div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Tingkat Urgensi</div>
+            <div class="priority-stars" id="priorityStars">
+              <button data-val="1"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-val="2"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-val="3" class="filled"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-val="4"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button data-val="5"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="submitAspirasi()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle;margin-right:6px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Simpan & Masuk ke Tracking
+          </button>
+        </div>
+      </div>
+      <div class="hidden" id="successCard" style="text-align:center;padding:60px 20px;">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3 style="font-size:18px;font-weight:800;">Aspirasi Tercatat</h3>
+        <p style="font-size:13px;color:var(--slate-500);margin:6px 0 20px;">Nomor tiket: <strong id="ticketNum">#2025-0642</strong> — sudah masuk ke sistem tracking.</p>
+        <button class="btn-primary" onclick="resetForm()">Catat Aspirasi Baru</button>
+      </div>
+    </div>
+
+    <!-- ========== KINERJA PUBLIK ========== -->
+    <div class="page" id="page-kinerja">
+      <div class="page-title">Kinerja Publik</div>
+      <div class="page-subtitle">Dashboard ini bisa diakses publik — transparan, tanpa login.</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-body"><div class="kpi-value">1.247</div><div class="kpi-label">Total Aspirasi</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div><div class="kpi-body"><div class="kpi-value">835</div><div class="kpi-label">Selesai</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-body"><div class="kpi-value">4.8 ★</div><div class="kpi-label">Rating Warga</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="kpi-body"><div class="kpi-value">67</div><div class="kpi-label">Kelurahan Terjangkau</div></div></div>
+      </div>
+      <div class="panel"><div class="panel-header"><div class="panel-title">Aspirasi per Kelurahan (5 Teratas)</div></div>
+        <div class="panel-body"><table class="data-table">
+          <thead><tr><th>Kelurahan</th><th>Masuk</th><th>Selesai</th><th>Rating</th><th>Progress</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;">Mekarjaya</td><td>187</td><td>142</td><td>4.9 ★</td><td><div style="height:6px;background:var(--slate-200);border-radius:3px;width:100px;"><div style="height:100%;width:76%;background:var(--green);border-radius:3px;"></div></div></td></tr>
+            <tr><td style="font-weight:600;">Cipete</td><td>165</td><td>118</td><td>4.7 ★</td><td><div style="height:6px;background:var(--slate-200);border-radius:3px;width:100px;"><div style="height:100%;width:72%;background:var(--green);border-radius:3px;"></div></div></td></tr>
+            <tr><td style="font-weight:600;">Gandaria</td><td>143</td><td>97</td><td>4.8 ★</td><td><div style="height:6px;background:var(--slate-200);border-radius:3px;width:100px;"><div style="height:100%;width:68%;background:var(--gold);border-radius:3px;"></div></div></td></tr>
+            <tr><td style="font-weight:600;">Pondok Labu</td><td>128</td><td>89</td><td>4.6 ★</td><td><div style="height:6px;background:var(--slate-200);border-radius:3px;width:100px;"><div style="height:100%;width:70%;background:var(--gold);border-radius:3px;"></div></div></td></tr>
+            <tr><td style="font-weight:600;">Cilandak</td><td>112</td><td>78</td><td>4.8 ★</td><td><div style="height:6px;background:var(--slate-200);border-radius:3px;width:100px;"><div style="height:100%;width:70%;background:var(--gold);border-radius:3px;"></div></div></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ========== LAPORAN ========== -->
+    <div class="page" id="page-laporan">
+      <div class="page-title">Laporan</div>
+      <div class="page-subtitle">Generate laporan reses, kinerja bulanan, atau tahunan dalam 1 klik.</div>
+      <div class="grid-2col">
+        <div class="panel" style="cursor:pointer;" onclick="window.open('/api/report/reses')"><div class="panel-body" style="padding:24px;text-align:center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3 style="font-size:15px;font-weight:700;margin:8px 0 4px;">Laporan Reses Bulanan</h3><p style="font-size:12px;color:var(--slate-500);">Format standar DPRD • PDF • 1 klik</p></div></div>
+        <div class="panel" style="cursor:pointer;" onclick="window.open('/api/report/kinerja')"><div class="panel-body" style="padding:24px;text-align:center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><h3 style="font-size:15px;font-weight:700;margin:8px 0 4px;">Laporan Kinerja Tahunan</h3><p style="font-size:12px;color:var(--slate-500);">Akumulasi 1 tahun • Infografis • Siap kampanye</p></div></div>
+        <div class="panel" style="cursor:pointer;" onclick="window.open('/api/report/infografis')"><div class="panel-body" style="padding:24px;text-align:center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><h3 style="font-size:15px;font-weight:700;margin:8px 0 4px;">Infografis Bulanan</h3><p style="font-size:12px;color:var(--slate-500);">Siap share ke Instagram / Facebook</p></div></div>
+        <div class="panel" style="cursor:pointer;" onclick="showToast('Rapor kinerja 5 tahun berhasil digenerate')"><div class="panel-body" style="padding:24px;text-align:center;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg><h3 style="font-size:15px;font-weight:700;margin:8px 0 4px;">Rapor Kinerja 5 Tahun</h3><p style="font-size:12px;color:var(--slate-500);">Bahan kampanye • Data tak terbantahkan</p></div></div>
+      </div>
+    </div>
+
+    <!-- ========== FEED ========== -->
+    <div class="page" id="page-feed">
+      <div class="page-title">Feed & Update</div>
+      <div class="page-subtitle">Posting aktivitas ke warga — setiap kegiatan jadi konten.</div>
+      <div class="panel"><div class="panel-header"><div class="panel-title">Posting Terbaru</div><button class="btn-sm primary">+ Post Baru</button></div>
+        <div class="panel-body" style="padding:0 22px;">
+          <div class="feed-item"><div class="feed-avatar">R</div><div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• Hari ini</span></div><div class="feed-text">Reses di Kelurahan Mekarjaya. 15 aspirasi tercatat — mayoritas infrastruktur. Terima kasih sambutannya!</div></div></div>
+          <div class="feed-item"><div class="feed-avatar">R</div><div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• Kemarin</span></div><div class="feed-text">Aspirasi gorong-gorong Jl. Melati RT 03 — SELESAI. Terima kasih Pak Budi. Satu laporan, seluruh warga terbantu.</div></div></div>
+          <div class="feed-item"><div class="feed-avatar">R</div><div class="feed-content"><div class="feed-author">Bu Dewan Rina <span class="feed-time">• 2 hari lalu</span></div><div class="feed-text">Polling minggu ini: prioritas Dapil 3 tahun depan. Suara Anda yang menentukan.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TANYA DEWAN ========== -->
+    <div class="page" id="page-tanya">
+      <div class="page-title">Tanya Dewan</div>
+      <div class="page-subtitle">5 pertanyaan baru dari warga — perlu dijawab dalam 24 jam.</div>
+      <div class="panel"><div class="panel-body">
+        <table class="data-table">
+          <thead><tr><th>Warga</th><th>Pertanyaan</th><th>Waktu</th><th>SLA</th><th></th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;">Ahmad F.</td><td>Syarat beasiswa untuk anak saya yang mau kuliah?</td><td>2 jam lalu</td><td><span style="color:var(--green);font-weight:600;">22 jam</span></td><td><button class="btn-sm primary">Jawab</button></td></tr>
+            <tr><td style="font-weight:600;">Siti N.</td><td>Kapan jadwal reses berikutnya di Cipete, Bu?</td><td>5 jam lalu</td><td><span style="color:var(--green);font-weight:600;">19 jam</span></td><td><button class="btn-sm primary">Jawab</button></td></tr>
+            <tr><td style="font-weight:600;">Budi S.</td><td>Apakah ada program bedah rumah tahun ini?</td><td>8 jam lalu</td><td><span style="color:var(--amber);font-weight:600;">16 jam</span></td><td><button class="btn-sm primary">Jawab</button></td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main-wrap -->
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="detailModal" onclick="closeDetail(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-box-header">
+      <h3 style="font-size:16px;font-weight:800;" id="modalTitle">Detail Aspirasi</h3>
+      <button style="background:none;border:none;cursor:pointer;color:var(--slate-500);" onclick="closeDetail()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-box-body" id="detailContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// API CONFIG
+// =============================================
+const API = '/api';
+let allAspirasi = [];
+
+// =============================================
+// DATA LOADERS
+// =============================================
+async function loadStats() {
+  try {
+    const r = await fetch(API + '/stats');
+    const s = await r.json();
+    // Update KPI cards on dashboard
+    document.querySelector('#page-dashboard .kpi-grid').innerHTML = `
+      <div class="kpi-card"><div class="kpi-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-body"><div class="kpi-value">${s.selesai}</div><div class="kpi-label">Aspirasi Selesai</div><div class="kpi-change up">↑ 12% bulan ini</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div><div class="kpi-body"><div class="kpi-value">${s.total}</div><div class="kpi-label">Total Aspirasi Masuk</div><div class="kpi-change up">↑ 8% dari tahun lalu</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="kpi-body"><div class="kpi-value">${s.tingkat_respon}%</div><div class="kpi-label">Tingkat Respons</div><div class="kpi-change up">Target: 85% ✓</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-body"><div class="kpi-value">${s.avg_response_days} hari</div><div class="kpi-label">Rata-rata Waktu Respons</div><div class="kpi-change down">↓ 40% lebih cepat</div></div></div>`;
+  } catch(e) { console.error('Stats load error:', e); }
+}
+
+async function loadAspirasi() {
+  try {
+    const r = await fetch(API + '/aspirasi');
+    allAspirasi = await r.json();
+    renderDashboardTable();
+    renderTrackingKanban();
+  } catch(e) { console.error('Aspirasi load error:', e); }
+}
+
+function renderDashboardTable() {
+  const recent = allAspirasi.filter(a => a.status !== 'selesai').slice(0, 4);
+  const tbody = document.querySelector('#page-dashboard .data-table tbody');
+  if (!tbody) return;
+  tbody.innerHTML = recent.map(a => {
+    const stars = '★'.repeat(a.priority) + '☆'.repeat(5 - a.priority);
+    const catClass = {Infrastruktur:'infra',Pendidikan:'pendidikan',Kesehatan:'kesehatan',Bansos:'bansos',Ekonomi:'ekonomi',Keamanan:'ekonomi'}[a.category] || 'infra';
+    const statusMap = {masuk:{cls:'masuk',txt:'Ditinjau'},tinjau:{cls:'masuk',txt:'Ditinjau'},proses:{cls:'proses',txt:'Diproses'},tunda:{cls:'tunda',txt:'Menunggu OPD'},selesai:{cls:'selesai',txt:'Selesai'}};
+    const st = statusMap[a.status] || {cls:'masuk',txt:a.status};
+    return `<tr><td style="font-weight:600;font-size:12px;">${a.ticket_id}</td><td><span class="cat-tag ${catClass}">${a.category}</span></td><td>${(a.title||'').substring(0,40)}</td><td>${stars}</td><td><span class="status-badge ${st.cls}"><span class="dot"></span>${st.txt}</span></td><td><button class="btn-sm ghost" onclick="openDetail(${a.id})">Detail</button></td></tr>`;
+  }).join('');
+}
+
+function renderTrackingKanban() {
+  const cols = {masuk: [], tinjau: [], proses: [], tunda: [], selesai: []};
+  allAspirasi.forEach(a => { if (cols[a.status]) cols[a.status].push(a); });
+
+  const names = {masuk:'📥 Masuk',tinjau:'🔍 Ditinjau',proses:'⚙️ Diproses',tunda:'⏸️ Menunda',selesai:'✅ Selesai'};
+  const container = document.querySelector('#page-tracking .tracking-columns');
+  if (!container) return;
+  container.innerHTML = Object.entries(cols).map(([key, items]) => `
+    <div class="tracking-col">
+      <div class="tracking-col-header">${names[key]} <span class="tracking-col-count">${items.length}</span></div>
+      ${items.slice(0, 3).map(a => `
+        <div class="tracking-card" onclick="openDetail(${a.id})">
+          <div class="tracking-card-id">${a.ticket_id}</div>
+          <div class="tracking-card-title">${(a.title||'').substring(0, 35)}</div>
+          <div class="tracking-card-meta"><span>${['🏗️','📚','🏥','🤲','💼','🛡️'][['Infrastruktur','Pendidikan','Kesehatan','Bansos','Ekonomi','Keamanan'].indexOf(a.category)]||'🏗️'} ${a.category}</span><span>${a.kelurahan||''}</span></div>
+        </div>
+      `).join('')}
+      ${items.length > 3 ? `<div style="font-size:11px;color:var(--slate-400);text-align:center;padding:8px;">+ ${items.length - 3} lainnya</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function navTo(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+  const pageEl = document.getElementById('page-'+page);
+  if(pageEl) pageEl.classList.add('active');
+  const link = document.querySelector(`.sidebar-link[data-page="${page}"]`);
+  if(link) link.classList.add('active');
+  document.getElementById('contentArea').scrollTop = 0;
+  closeSidebar();
+  const titles = {dashboard:'Dashboard — Ringkasan Kinerja',tracking:'Tracking — Pantau Status Aspirasi',lapor:'Aspirasi Baru — Catat & Masuk Sistem',kinerja:'Kinerja Publik — Transparansi',laporan:'Laporan — Generate 1 Klik',feed:'Feed & Update — Konten Warga',tanya:'Tanya Dewan — Q&A Warga'};
+  document.getElementById('breadcrumb').innerHTML = titles[page] || page;
+  if (page === 'dashboard') { loadStats(); loadAspirasi(); }
+  if (page === 'tracking') { loadAspirasi(); }
+}
+
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// =============================================
+// MODAL
+// =============================================
+async function openDetail(id) {
+  try {
+    const r = await fetch(API + '/aspirasi/' + id);
+    const a = await r.json();
+    if (!a || a.error) return;
+    const catClass = {Infrastruktur:'infra',Pendidikan:'pendidikan',Kesehatan:'kesehatan',Bansos:'bansos',Ekonomi:'ekonomi',Keamanan:'ekonomi'}[a.category] || 'infra';
+    const statusMap = {masuk:{cls:'masuk',txt:'Baru Masuk'},tinjau:{cls:'masuk',txt:'Ditinjau'},proses:{cls:'proses',txt:'Diproses'},tunda:{cls:'tunda',txt:'Menunggu'},selesai:{cls:'selesai',txt:'Selesai'}};
+    const st = statusMap[a.status] || {cls:'masuk',txt:a.status};
+    document.getElementById('modalTitle').textContent = a.ticket_id + ' — ' + a.title;
+    let html = `<span class="cat-tag ${catClass}">${a.category}</span>
+      <span class="status-badge ${st.cls}" style="margin-left:8px;"><span class="dot"></span>${st.txt}</span>
+      <p style="font-size:12px;color:var(--slate-500);margin:8px 0;">${a.created_at} • ${a.kelurahan||'Dapil 3'} • Prioritas: ${'★'.repeat(a.priority)}</p>
+      ${a.pelapor_nama ? `<div style="font-size:12px;color:var(--slate-600);margin-bottom:8px;display:flex;gap:16px;flex-wrap:wrap;"><span>👤 ${a.pelapor_nama}</span>${a.pelapor_phone ? `<span>📱 ${a.pelapor_phone}</span>` : ''}${a.pelapor_email ? `<span>✉️ ${a.pelapor_email}</span>` : ''}</div>` : ''}
+      <p style="font-size:13px;color:var(--slate-700);line-height:1.5;background:var(--slate-50);padding:12px;border-radius:8px;margin-bottom:12px;">${a.description||''}</p>
+      <div style="font-size:14px;font-weight:700;margin:16px 0 8px;">Riwayat Progres</div>`;
+    if (a.timeline && a.timeline.length > 0) {
+      a.timeline.forEach(t => {
+        html += `<div class="timeline-item"><div class="timeline-dot ${t.status}">${t.status==='done'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':t.status==='active'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>'}</div><div><div style="font-size:13px;font-weight:700;">${t.title}</div><div style="font-size:12px;color:var(--slate-500);">${t.description}</div><div style="font-size:11px;color:var(--slate-400);">${t.created_at}</div></div></div>`;
+      });
+    } else {
+      html += '<p style="font-size:12px;color:var(--slate-400);">Belum ada riwayat progres.</p>';
+    }
+    // Status update buttons for dewan
+    if (a.status !== 'selesai') {
+      const nextStatus = {masuk:'tinjau',tinjau:'proses',proses:'selesai',tunda:'proses'};
+      const nextLabel = {masuk:'→ Tinjau',tinjau:'→ Proses',proses:'→ Selesai',tunda:'→ Lanjutkan'};
+      if (nextStatus[a.status]) {
+        html += `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--slate-200);">
+          <button class="btn-sm primary" onclick="updateStatus(${a.id},'${nextStatus[a.status]}')">${nextLabel[a.status]}</button>
+        </div>`;
+      }
+    }
+    document.getElementById('detailContent').innerHTML = html;
+    document.getElementById('detailModal').classList.remove('hidden');
+  } catch(e) { showToast('Gagal memuat detail'); }
+}
+
+async function updateStatus(id, newStatus) {
+  try {
+    await fetch(API + '/aspirasi/' + id, {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: newStatus})
+    });
+    showToast('Status diperbarui!');
+    closeDetail();
+    loadAspirasi();
+  } catch(e) { showToast('Gagal update status'); }
+}
+function closeDetail(e){if(e&&e.target!==document.getElementById('detailModal'))return;document.getElementById('detailModal').classList.add('hidden');}
+
+// =============================================
+// PHOTO
+// =============================================
+function handlePhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=function(ev){
+    const u=document.getElementById('photoUpload');
+    u.classList.add('has-photo');u.innerHTML=`<img src="${ev.target.result}" alt="Foto">`;
+  };r.readAsDataURL(f);
+}
+
+// =============================================
+// CATEGORY
+// =============================================
+let selCat='Infrastruktur';
+document.getElementById('categoryGrid').addEventListener('click',function(e){
+  if(e.target.classList.contains('cat-chip')){
+    document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('selected'));
+    e.target.classList.add('selected');selCat=e.target.dataset.cat;
+  }
+});
+
+// =============================================
+// STARS
+// =============================================
+let selPrio=3;
+document.getElementById('priorityStars').addEventListener('click',function(e){
+  const b=e.target.closest('button');if(!b)return;
+  selPrio=parseInt(b.dataset.val);
+  document.querySelectorAll('#priorityStars button').forEach((s,i)=>s.classList.toggle('filled',i<selPrio));
+});
+
+// =============================================
+// CHAR COUNT
+// =============================================
+function updateCharCount(){document.getElementById('charCount').textContent=document.getElementById('descText').value.length+'/500';}
+
+// =============================================
+// SUBMIT
+// =============================================
+async function submitAspirasi(){
+  const d=document.getElementById('descText').value.trim();
+  if(!d){showToast('Isi deskripsi aspirasi');return;}
+  if(d.length<10){showToast('Deskripsi terlalu singkat');return;}
+  try {
+    const r = await fetch(API + '/aspirasi', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({title: d.substring(0,60), description: d, category: selCat, priority: selPrio})
+    });
+    const result = await r.json();
+    document.getElementById('ticketNum').textContent = result.ticket_id;
+    document.getElementById('formSection').classList.add('hidden');
+    document.getElementById('successCard').classList.remove('hidden');
+    showToast('Aspirasi tercatat — ' + result.ticket_id);
+  } catch(e) { showToast('Gagal menyimpan aspirasi'); }
+}
+function resetForm(){
+  document.getElementById('descText').value='';updateCharCount();
+  const u=document.getElementById('photoUpload');u.classList.remove('has-photo');
+  u.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Ketuk untuk unggah foto</span>';
+  document.querySelectorAll('.cat-chip').forEach((c,i)=>c.classList.toggle('selected',i===0));selCat='Infrastruktur';
+  selPrio=3;document.querySelectorAll('#priorityStars button').forEach((s,i)=>s.classList.toggle('filled',i<3));
+  document.getElementById('formSection').classList.remove('hidden');document.getElementById('successCard').classList.add('hidden');
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
+
+// =============================================
+// INIT
+// =============================================
+loadStats();
+loadAspirasi();
+</script>
+</body>
+</html>
